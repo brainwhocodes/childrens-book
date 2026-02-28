@@ -1,0 +1,1789 @@
+[
+    {
+        "name":  "accordion",
+        "docs":  "https://daisyui.com/components/accordion/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "collapse"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "collapse-title",
+                                        "collapse-content"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "collapse-arrow",
+                                        "collapse-plus",
+                                        "collapse-open",
+                                        "collapse-close"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "alert",
+        "docs":  "https://daisyui.com/components/alert/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "alert"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "alert-outline",
+                                        "alert-dash",
+                                        "alert-soft"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "alert-info",
+                                        "alert-success",
+                                        "alert-warning",
+                                        "alert-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "alert-vertical",
+                                        "alert-horizontal"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "avatar",
+        "docs":  "https://daisyui.com/components/avatar/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "avatar",
+                                        "avatar-group"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "avatar-online",
+                                        "avatar-offline",
+                                        "avatar-placeholder"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "badge",
+        "docs":  "https://daisyui.com/components/badge/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "badge"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "badge-outline",
+                                        "badge-dash",
+                                        "badge-soft",
+                                        "badge-ghost"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "badge-neutral",
+                                        "badge-primary",
+                                        "badge-secondary",
+                                        "badge-accent",
+                                        "badge-info",
+                                        "badge-success",
+                                        "badge-warning",
+                                        "badge-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "badge-xs",
+                                        "badge-sm",
+                                        "badge-md",
+                                        "badge-lg",
+                                        "badge-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "breadcrumbs",
+        "docs":  "https://daisyui.com/components/breadcrumbs/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "breadcrumbs"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "button",
+        "docs":  "https://daisyui.com/components/button/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "btn"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "btn-neutral",
+                                        "btn-primary",
+                                        "btn-secondary",
+                                        "btn-accent",
+                                        "btn-info",
+                                        "btn-success",
+                                        "btn-warning",
+                                        "btn-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "btn-outline",
+                                        "btn-dash",
+                                        "btn-soft",
+                                        "btn-ghost",
+                                        "btn-link"
+                                    ]
+                     },
+                     {
+                         "axis":  "behavior",
+                         "values":  [
+                                        "btn-active",
+                                        "btn-disabled"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "btn-xs",
+                                        "btn-sm",
+                                        "btn-md",
+                                        "btn-lg",
+                                        "btn-xl"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "btn-wide",
+                                        "btn-block",
+                                        "btn-square",
+                                        "btn-circle"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "calendar",
+        "docs":  "https://daisyui.com/components/calendar/",
+        "axes":  [
+
+                 ]
+    },
+    {
+        "name":  "card",
+        "docs":  "https://daisyui.com/components/card/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "card"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "card-title",
+                                        "card-body",
+                                        "card-actions"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "card-border",
+                                        "card-dash"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "card-side",
+                                        "image-full"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "card-xs",
+                                        "card-sm",
+                                        "card-md",
+                                        "card-lg",
+                                        "card-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "carousel",
+        "docs":  "https://daisyui.com/components/carousel/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "carousel"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "carousel-item"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "carousel-start",
+                                        "carousel-center",
+                                        "carousel-end"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "carousel-horizontal",
+                                        "carousel-vertical"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "chat",
+        "docs":  "https://daisyui.com/components/chat/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "chat"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "chat-image",
+                                        "chat-header",
+                                        "chat-footer",
+                                        "chat-bubble"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "chat-start",
+                                        "chat-end"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "chat-bubble-neutral",
+                                        "chat-bubble-primary",
+                                        "chat-bubble-secondary",
+                                        "chat-bubble-accent",
+                                        "chat-bubble-info",
+                                        "chat-bubble-success",
+                                        "chat-bubble-warning",
+                                        "chat-bubble-error"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "checkbox",
+        "docs":  "https://daisyui.com/components/checkbox/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "checkbox"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "checkbox-primary",
+                                        "checkbox-secondary",
+                                        "checkbox-accent",
+                                        "checkbox-neutral",
+                                        "checkbox-success",
+                                        "checkbox-warning",
+                                        "checkbox-info",
+                                        "checkbox-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "checkbox-xs",
+                                        "checkbox-sm",
+                                        "checkbox-md",
+                                        "checkbox-lg",
+                                        "checkbox-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "collapse",
+        "docs":  "https://daisyui.com/components/collapse/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "collapse"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "collapse-title",
+                                        "collapse-content"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "collapse-arrow",
+                                        "collapse-plus",
+                                        "collapse-open",
+                                        "collapse-close"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "countdown",
+        "docs":  "https://daisyui.com/components/countdown/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "countdown"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "diff",
+        "docs":  "https://daisyui.com/components/diff/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "diff"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "diff-item-1",
+                                        "diff-item-2",
+                                        "diff-resizer"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "divider",
+        "docs":  "https://daisyui.com/components/divider/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "divider"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "divider-neutral",
+                                        "divider-primary",
+                                        "divider-secondary",
+                                        "divider-accent",
+                                        "divider-success",
+                                        "divider-warning",
+                                        "divider-info",
+                                        "divider-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "divider-vertical",
+                                        "divider-horizontal"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "divider-start",
+                                        "divider-end"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "dock",
+        "docs":  "https://daisyui.com/components/dock/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "dock"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "dock-label"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "dock-active"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "dock-xs",
+                                        "dock-sm",
+                                        "dock-md",
+                                        "dock-lg",
+                                        "dock-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "drawer",
+        "docs":  "https://daisyui.com/components/drawer/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "drawer"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "drawer-toggle",
+                                        "drawer-content",
+                                        "drawer-side",
+                                        "drawer-overlay"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "drawer-end"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "drawer-open"
+                                    ]
+                     },
+                     {
+                         "axis":  "variant",
+                         "values":  [
+                                        "is-drawer-open:",
+                                        "is-drawer-close:"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "dropdown",
+        "docs":  "https://daisyui.com/components/dropdown/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "dropdown"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "dropdown-content"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "dropdown-start",
+                                        "dropdown-center",
+                                        "dropdown-end",
+                                        "dropdown-top",
+                                        "dropdown-bottom",
+                                        "dropdown-left",
+                                        "dropdown-right"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "dropdown-hover",
+                                        "dropdown-open",
+                                        "dropdown-close"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "fab",
+        "docs":  "https://daisyui.com/components/fab/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "fab"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "fab-close",
+                                        "fab-main-action"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "fab-flower"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "fieldset",
+        "docs":  "https://daisyui.com/components/fieldset/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "fieldset",
+                                        "label"
+                                    ]
+                     },
+                     {
+                         "axis":  "parts",
+                         "values":  [
+                                        "fieldset-legend"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "file-input",
+        "docs":  "https://daisyui.com/components/file-input/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "file-input"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "file-input-ghost"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "file-input-neutral",
+                                        "file-input-primary",
+                                        "file-input-secondary",
+                                        "file-input-accent",
+                                        "file-input-info",
+                                        "file-input-success",
+                                        "file-input-warning",
+                                        "file-input-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "file-input-xs",
+                                        "file-input-sm",
+                                        "file-input-md",
+                                        "file-input-lg",
+                                        "file-input-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "filter",
+        "docs":  "https://daisyui.com/components/filter/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "filter"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "filter-reset"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "footer",
+        "docs":  "https://daisyui.com/components/footer/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "footer"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "footer-title"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "footer-center"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "footer-horizontal",
+                                        "footer-vertical"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "hero",
+        "docs":  "https://daisyui.com/components/hero/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "hero"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "hero-content",
+                                        "hero-overlay"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "hover-3d",
+        "docs":  "https://daisyui.com/components/hover-3d/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "hover-3d"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "hover-gallery",
+        "docs":  "https://daisyui.com/components/hover-gallery/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "hover-gallery"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "indicator",
+        "docs":  "https://daisyui.com/components/indicator/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "indicator"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "indicator-item"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "indicator-start",
+                                        "indicator-center",
+                                        "indicator-end",
+                                        "indicator-top",
+                                        "indicator-middle",
+                                        "indicator-bottom"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "input",
+        "docs":  "https://daisyui.com/components/input/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "input"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "input-ghost"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "input-neutral",
+                                        "input-primary",
+                                        "input-secondary",
+                                        "input-accent",
+                                        "input-info",
+                                        "input-success",
+                                        "input-warning",
+                                        "input-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "input-xs",
+                                        "input-sm",
+                                        "input-md",
+                                        "input-lg",
+                                        "input-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "join",
+        "docs":  "https://daisyui.com/components/join/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "join",
+                                        "join-item"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "join-vertical",
+                                        "join-horizontal"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "kbd",
+        "docs":  "https://daisyui.com/components/kbd/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "kbd"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "kbd-xs",
+                                        "kbd-sm",
+                                        "kbd-md",
+                                        "kbd-lg",
+                                        "kbd-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "label",
+        "docs":  "https://daisyui.com/components/label/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "label",
+                                        "floating-label"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "link",
+        "docs":  "https://daisyui.com/components/link/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "link"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "link-hover"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "link-neutral",
+                                        "link-primary",
+                                        "link-secondary",
+                                        "link-accent",
+                                        "link-success",
+                                        "link-info",
+                                        "link-warning",
+                                        "link-error"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "list",
+        "docs":  "https://daisyui.com/components/list/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "list",
+                                        "list-row"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "list-col-wrap",
+                                        "list-col-grow"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "loading",
+        "docs":  "https://daisyui.com/components/loading/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "loading"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "loading-spinner",
+                                        "loading-dots",
+                                        "loading-ring",
+                                        "loading-ball",
+                                        "loading-bars",
+                                        "loading-infinity"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "loading-xs",
+                                        "loading-sm",
+                                        "loading-md",
+                                        "loading-lg",
+                                        "loading-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "mask",
+        "docs":  "https://daisyui.com/components/mask/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "mask"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "mask-squircle",
+                                        "mask-heart",
+                                        "mask-hexagon",
+                                        "mask-hexagon-2",
+                                        "mask-decagon",
+                                        "mask-pentagon",
+                                        "mask-diamond",
+                                        "mask-square",
+                                        "mask-circle",
+                                        "mask-star",
+                                        "mask-star-2",
+                                        "mask-triangle",
+                                        "mask-triangle-2",
+                                        "mask-triangle-3",
+                                        "mask-triangle-4"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "mask-half-1",
+                                        "mask-half-2"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "menu",
+        "docs":  "https://daisyui.com/components/menu/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "menu"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "menu-title",
+                                        "menu-dropdown",
+                                        "menu-dropdown-toggle"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "menu-disabled",
+                                        "menu-active",
+                                        "menu-focus",
+                                        "menu-dropdown-show"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "menu-xs",
+                                        "menu-sm",
+                                        "menu-md",
+                                        "menu-lg",
+                                        "menu-xl"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "menu-vertical",
+                                        "menu-horizontal"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "mockup-browser",
+        "docs":  "https://daisyui.com/components/mockup-browser/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "mockup-browser"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "mockup-browser-toolbar"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "mockup-code",
+        "docs":  "https://daisyui.com/components/mockup-code/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "mockup-code"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "mockup-phone",
+        "docs":  "https://daisyui.com/components/mockup-phone/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "mockup-phone"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "mockup-phone-camera",
+                                        "mockup-phone-display"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "mockup-window",
+        "docs":  "https://daisyui.com/components/mockup-window/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "mockup-window"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "modal",
+        "docs":  "https://daisyui.com/components/modal/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "modal"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "modal-box",
+                                        "modal-action",
+                                        "modal-backdrop",
+                                        "modal-toggle"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "modal-open"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "modal-top",
+                                        "modal-middle",
+                                        "modal-bottom",
+                                        "modal-start",
+                                        "modal-end"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "navbar",
+        "docs":  "https://daisyui.com/components/navbar/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "navbar"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "navbar-start",
+                                        "navbar-center",
+                                        "navbar-end"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "pagination",
+        "docs":  "https://daisyui.com/components/pagination/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "join"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "join-item"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "join-vertical",
+                                        "join-horizontal"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "progress",
+        "docs":  "https://daisyui.com/components/progress/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "progress"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "progress-neutral",
+                                        "progress-primary",
+                                        "progress-secondary",
+                                        "progress-accent",
+                                        "progress-info",
+                                        "progress-success",
+                                        "progress-warning",
+                                        "progress-error"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "radial-progress",
+        "docs":  "https://daisyui.com/components/radial-progress/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "radial-progress"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "radio",
+        "docs":  "https://daisyui.com/components/radio/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "radio"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "radio-neutral",
+                                        "radio-primary",
+                                        "radio-secondary",
+                                        "radio-accent",
+                                        "radio-success",
+                                        "radio-warning",
+                                        "radio-info",
+                                        "radio-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "radio-xs",
+                                        "radio-sm",
+                                        "radio-md",
+                                        "radio-lg",
+                                        "radio-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "range",
+        "docs":  "https://daisyui.com/components/range/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "range"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "range-neutral",
+                                        "range-primary",
+                                        "range-secondary",
+                                        "range-accent",
+                                        "range-success",
+                                        "range-warning",
+                                        "range-info",
+                                        "range-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "range-xs",
+                                        "range-sm",
+                                        "range-md",
+                                        "range-lg",
+                                        "range-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "rating",
+        "docs":  "https://daisyui.com/components/rating/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "rating"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "rating-half",
+                                        "rating-hidden"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "rating-xs",
+                                        "rating-sm",
+                                        "rating-md",
+                                        "rating-lg",
+                                        "rating-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "select",
+        "docs":  "https://daisyui.com/components/select/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "select"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "select-ghost"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "select-neutral",
+                                        "select-primary",
+                                        "select-secondary",
+                                        "select-accent",
+                                        "select-info",
+                                        "select-success",
+                                        "select-warning",
+                                        "select-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "select-xs",
+                                        "select-sm",
+                                        "select-md",
+                                        "select-lg",
+                                        "select-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "skeleton",
+        "docs":  "https://daisyui.com/components/skeleton/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "skeleton"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "skeleton-text"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "stack",
+        "docs":  "https://daisyui.com/components/stack/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "stack"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "stack-top",
+                                        "stack-bottom",
+                                        "stack-start",
+                                        "stack-end"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "stat",
+        "docs":  "https://daisyui.com/components/stat/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "stats"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "stat",
+                                        "stat-title",
+                                        "stat-value",
+                                        "stat-desc",
+                                        "stat-figure",
+                                        "stat-actions"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "stats-horizontal",
+                                        "stats-vertical"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "status",
+        "docs":  "https://daisyui.com/components/status/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "status"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "status-neutral",
+                                        "status-primary",
+                                        "status-secondary",
+                                        "status-accent",
+                                        "status-info",
+                                        "status-success",
+                                        "status-warning",
+                                        "status-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "status-xs",
+                                        "status-sm",
+                                        "status-md",
+                                        "status-lg",
+                                        "status-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "steps",
+        "docs":  "https://daisyui.com/components/steps/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "steps"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "step",
+                                        "step-icon"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "step-neutral",
+                                        "step-primary",
+                                        "step-secondary",
+                                        "step-accent",
+                                        "step-info",
+                                        "step-success",
+                                        "step-warning",
+                                        "step-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "steps-vertical",
+                                        "steps-horizontal"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "swap",
+        "docs":  "https://daisyui.com/components/swap/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "swap"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "swap-on",
+                                        "swap-off",
+                                        "swap-indeterminate"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "swap-active"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "swap-rotate",
+                                        "swap-flip"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "tab",
+        "docs":  "https://daisyui.com/components/tab/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "tabs"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "tab",
+                                        "tab-content"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "tabs-box",
+                                        "tabs-border",
+                                        "tabs-lift"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "tab-active",
+                                        "tab-disabled"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "tabs-top",
+                                        "tabs-bottom"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "table",
+        "docs":  "https://daisyui.com/components/table/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "table"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "table-zebra",
+                                        "table-pin-rows",
+                                        "table-pin-cols"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "table-xs",
+                                        "table-sm",
+                                        "table-md",
+                                        "table-lg",
+                                        "table-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "text-rotate",
+        "docs":  "https://daisyui.com/components/text-rotate/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "text-rotate"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "textarea",
+        "docs":  "https://daisyui.com/components/textarea/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "textarea"
+                                    ]
+                     },
+                     {
+                         "axis":  "style",
+                         "values":  [
+                                        "textarea-ghost"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "textarea-neutral",
+                                        "textarea-primary",
+                                        "textarea-secondary",
+                                        "textarea-accent",
+                                        "textarea-info",
+                                        "textarea-success",
+                                        "textarea-warning",
+                                        "textarea-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "textarea-xs",
+                                        "textarea-sm",
+                                        "textarea-md",
+                                        "textarea-lg",
+                                        "textarea-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "theme-controller",
+        "docs":  "https://daisyui.com/components/theme-controller/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "theme-controller"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "timeline",
+        "docs":  "https://daisyui.com/components/timeline/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "timeline"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "timeline-start",
+                                        "timeline-middle",
+                                        "timeline-end"
+                                    ]
+                     },
+                     {
+                         "axis":  "modifier",
+                         "values":  [
+                                        "timeline-snap-icon",
+                                        "timeline-box",
+                                        "timeline-compact"
+                                    ]
+                     },
+                     {
+                         "axis":  "direction",
+                         "values":  [
+                                        "timeline-vertical",
+                                        "timeline-horizontal"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "toast",
+        "docs":  "https://daisyui.com/components/toast/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "toast"
+                                    ]
+                     },
+                     {
+                         "axis":  "placement",
+                         "values":  [
+                                        "toast-start",
+                                        "toast-center",
+                                        "toast-end",
+                                        "toast-top",
+                                        "toast-middle",
+                                        "toast-bottom"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "toggle",
+        "docs":  "https://daisyui.com/components/toggle/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "toggle"
+                                    ]
+                     },
+                     {
+                         "axis":  "color",
+                         "values":  [
+                                        "toggle-primary",
+                                        "toggle-secondary",
+                                        "toggle-accent",
+                                        "toggle-neutral",
+                                        "toggle-success",
+                                        "toggle-warning",
+                                        "toggle-info",
+                                        "toggle-error"
+                                    ]
+                     },
+                     {
+                         "axis":  "size",
+                         "values":  [
+                                        "toggle-xs",
+                                        "toggle-sm",
+                                        "toggle-md",
+                                        "toggle-lg",
+                                        "toggle-xl"
+                                    ]
+                     }
+                 ]
+    },
+    {
+        "name":  "validator",
+        "docs":  "https://daisyui.com/components/validator/",
+        "axes":  [
+                     {
+                         "axis":  "component",
+                         "values":  [
+                                        "validator"
+                                    ]
+                     },
+                     {
+                         "axis":  "part",
+                         "values":  [
+                                        "validator-hint"
+                                    ]
+                     }
+                 ]
+    }
+]

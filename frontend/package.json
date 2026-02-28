@@ -1,0 +1,51 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:a11y": "vitest run src/lib/**/*a11y*.spec.ts src/lib/**/a11y*.spec.ts src/lib/__tests__/a11y.spec.ts",
+    "test:a11y:playwright": "playwright test",
+    "test:a11y:all": "pnpm run test:a11y && pnpm run test:a11y:playwright",
+    "quality": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:a11y",
+    "check": "pnpm run quality",
+    "docs": "vite",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "stories:generate": "node scripts/generate-stories.cjs"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "^3.2.7",
+    "@playwright/test": "^1.54.1",
+    "@storybook/addon-a11y": "^8.6.17",
+    "@storybook/addon-essentials": "^8.6.17",
+    "@storybook/addon-interactions": "^8.6.17",
+    "@storybook/svelte": "^8.6.17",
+    "@storybook/svelte-vite": "^8.6.17",
+    "@storybook/test": "^8.6.17",
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/svelte": "^5.2.3",
+    "@testing-library/user-event": "^14.5.2",
+    "daisyui": "^5.5.19",
+    "jsdom": "^28.1.0",
+    "storybook": "^8.6.17",
+    "svelte": "^5.45.2",
+    "typescript": "^5.8.4",
+    "vite": "^7.3.1",
+    "vitest": "^3.1.0",
+    "vitest-axe": "^0.1.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "pikaday": "^1.8.2",
+    "tailwindcss": "^4.2.1"
+  },
+  "packageManager": "pnpm@10.30.3+sha512.c961d1e0a2d8e354ecaa5166b822516668b7f44cb5bd95122d590dd81922f606f5473b6d23ec4a5be05e7fcd18e8488d47d978bbe981872f1145d06e9a740017"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "childrens-book",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20 <23",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build:backend": "pnpm --filter backend build",
+    "build:frontend": "pnpm --filter frontend build",
+    "typecheck:backend": "pnpm --filter backend typecheck",
+    "typecheck:frontend": "pnpm --filter frontend typecheck",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "build": "pnpm -r --parallel build"
+  }
+}
