@@ -1,6 +1,5 @@
-import StoryRenderer from './StoryRenderer.svelte';
 import type { Meta, StoryObj } from '@storybook/svelte';
-import { componentDefaults, namedSlots, type ComponentArgMap } from './fixtures';
+import { componentDefaults, type ComponentArgMap } from './fixtures';
 
 const inferControl = (value: unknown) => {
   if (typeof value === 'boolean') {
@@ -50,14 +49,11 @@ export const createStoryCases = ({
   component: unknown;
 }) => {
   const defaults = (componentDefaults[name] ?? {}) as Record<string, unknown>;
-  const slotContent = namedSlots[name] ?? '';
 
   const render = (args: Record<string, unknown>) => ({
-    Component: StoryRenderer,
+    Component: component as unknown,
     props: {
-      component,
-      props: args as ComponentArgMap,
-      slotContent
+      ...args
     }
   });
 

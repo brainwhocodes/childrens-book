@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Progress from './Progress.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Progress from '../Progress.svelte';
 
-const defaults = componentDefaults['Progress'] ?? {};
-const slotContent = namedSlots['Progress'] ?? '';
+const componentDefaultsForStory = componentDefaults['Progress'] ?? {};
+const namedSlot = namedSlots['Progress'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Progress,
-    storyProps: args,
-    slotContent
-  }
+  Component: Progress,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -120,4 +122,3 @@ export const ColorProgressError: StoryObj = {
     class: mergeClass( defaults, 'progress-error' )
   }
 };
-

@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Accordion from './Accordion.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Accordion from '../Accordion.svelte';
 
-const defaults = componentDefaults['Accordion'] ?? {};
-const slotContent = namedSlots['Accordion'] ?? '';
+const componentDefaultsForStory = componentDefaults['Accordion'] ?? {};
+const namedSlot = namedSlots['Accordion'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Accordion,
-    storyProps: args,
-    slotContent
-  }
+  Component: Accordion,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -84,4 +86,3 @@ export const ModifierCollapseClose: StoryObj = {
     class: mergeClass( defaults, 'collapse-close' )
   }
 };
-

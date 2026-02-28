@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Badge from './Badge.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Badge from '../Badge.svelte';
 
-const defaults = componentDefaults['Badge'] ?? {};
-const slotContent = namedSlots['Badge'] ?? '';
+const componentDefaultsForStory = componentDefaults['Badge'] ?? {};
+const namedSlot = namedSlots['Badge'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Badge,
-    storyProps: args,
-    slotContent
-  }
+  Component: Badge,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -210,4 +212,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'badge-outline badge-neutral badge-xs' )
   }
 };
-

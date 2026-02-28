@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Breadcrumbs from './Breadcrumbs.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Breadcrumbs from '../Breadcrumbs.svelte';
 
-const defaults = componentDefaults['Breadcrumbs'] ?? {};
-const slotContent = namedSlots['Breadcrumbs'] ?? '';
+const componentDefaultsForStory = componentDefaults['Breadcrumbs'] ?? {};
+const namedSlot = namedSlots['Breadcrumbs'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Breadcrumbs,
-    storyProps: args,
-    slotContent
-  }
+  Component: Breadcrumbs,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -48,5 +50,4 @@ export const Playground: StoryObj = {
     ...(defaults as Record<string, unknown>)
   }
 };
-
 

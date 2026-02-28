@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Chat from './Chat.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Chat from '../Chat.svelte';
 
-const defaults = componentDefaults['Chat'] ?? {};
-const slotContent = namedSlots['Chat'] ?? '';
+const componentDefaultsForStory = componentDefaults['Chat'] ?? {};
+const namedSlot = namedSlots['Chat'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Chat,
-    storyProps: args,
-    slotContent
-  }
+  Component: Chat,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -147,4 +149,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'chat-start chat-bubble-neutral' )
   }
 };
-

@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Table from './Table.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Table from '../Table.svelte';
 
-const defaults = componentDefaults['Table'] ?? {};
-const slotContent = namedSlots['Table'] ?? '';
+const componentDefaultsForStory = componentDefaults['Table'] ?? {};
+const namedSlot = namedSlots['Table'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Table,
-    storyProps: args,
-    slotContent
-  }
+  Component: Table,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -129,4 +131,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'table-zebra table-xs' )
   }
 };
-

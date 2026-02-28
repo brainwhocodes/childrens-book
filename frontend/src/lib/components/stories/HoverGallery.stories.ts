@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import HoverGallery from './HoverGallery.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import HoverGallery from '../HoverGallery.svelte';
 
-const defaults = componentDefaults['HoverGallery'] ?? {};
-const slotContent = namedSlots['HoverGallery'] ?? '';
+const componentDefaultsForStory = componentDefaults['HoverGallery'] ?? {};
+const namedSlot = namedSlots['HoverGallery'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: HoverGallery,
-    storyProps: args,
-    slotContent
-  }
+  Component: HoverGallery,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -48,5 +50,4 @@ export const Playground: StoryObj = {
     ...(defaults as Record<string, unknown>)
   }
 };
-
 

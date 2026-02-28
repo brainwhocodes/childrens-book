@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import FileInput from './FileInput.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import FileInput from '../FileInput.svelte';
 
-const defaults = componentDefaults['FileInput'] ?? {};
-const slotContent = namedSlots['FileInput'] ?? '';
+const componentDefaultsForStory = componentDefaults['FileInput'] ?? {};
+const namedSlot = namedSlots['FileInput'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: FileInput,
-    storyProps: args,
-    slotContent
-  }
+  Component: FileInput,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -183,4 +185,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'file-input-ghost file-input-neutral file-input-xs' )
   }
 };
-

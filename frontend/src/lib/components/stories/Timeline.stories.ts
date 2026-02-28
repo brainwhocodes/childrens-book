@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Timeline from './Timeline.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Timeline from '../Timeline.svelte';
 
-const defaults = componentDefaults['Timeline'] ?? {};
-const slotContent = namedSlots['Timeline'] ?? '';
+const componentDefaultsForStory = componentDefaults['Timeline'] ?? {};
+const namedSlot = namedSlots['Timeline'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Timeline,
-    storyProps: args,
-    slotContent
-  }
+  Component: Timeline,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -102,4 +104,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'timeline-snap-icon timeline-vertical' )
   }
 };
-

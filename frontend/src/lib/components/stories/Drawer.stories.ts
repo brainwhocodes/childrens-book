@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Drawer from './Drawer.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Drawer from '../Drawer.svelte';
 
-const defaults = componentDefaults['Drawer'] ?? {};
-const slotContent = namedSlots['Drawer'] ?? '';
+const componentDefaultsForStory = componentDefaults['Drawer'] ?? {};
+const namedSlot = namedSlots['Drawer'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Drawer,
-    storyProps: args,
-    slotContent
-  }
+  Component: Drawer,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -75,4 +77,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'drawer-end drawer-open' )
   }
 };
-

@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Avatar from './Avatar.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Avatar from '../Avatar.svelte';
 
-const defaults = componentDefaults['Avatar'] ?? {};
-const slotContent = namedSlots['Avatar'] ?? '';
+const componentDefaultsForStory = componentDefaults['Avatar'] ?? {};
+const namedSlot = namedSlots['Avatar'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Avatar,
-    storyProps: args,
-    slotContent
-  }
+  Component: Avatar,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -75,4 +77,3 @@ export const ModifierAvatarPlaceholder: StoryObj = {
     class: mergeClass( defaults, 'avatar-placeholder' )
   }
 };
-

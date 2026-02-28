@@ -1,6 +1,6 @@
 import { createRawSnippet } from 'svelte';
 
-const createSlotSnippet = (markup: string) =>
+export const createSlotSnippet = (markup: string) =>
   createRawSnippet(() => ({ render: () => markup }));
 
 export type ComponentArgMap = Record<string, unknown>;

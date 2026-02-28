@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Kbd from './Kbd.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Kbd from '../Kbd.svelte';
 
-const defaults = componentDefaults['Kbd'] ?? {};
-const slotContent = namedSlots['Kbd'] ?? '';
+const componentDefaultsForStory = componentDefaults['Kbd'] ?? {};
+const namedSlot = namedSlots['Kbd'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Kbd,
-    storyProps: args,
-    slotContent
-  }
+  Component: Kbd,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -93,4 +95,3 @@ export const SizeKbdXl: StoryObj = {
     class: mergeClass( defaults, 'kbd-xl' )
   }
 };
-

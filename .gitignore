@@ -10,6 +10,15 @@ build/
 .turbo/
 coverage/
 **/coverage/
+tmp/
+**/tmp/
+*.tmp
+.tmp-build
+**/.tmp-build
+tmp/build/
+**/tmp/build/
+storybook-static/
+**/storybook-static/
 
 # Svelte/Vite/Electron temp artifacts
 /.svelte-kit/

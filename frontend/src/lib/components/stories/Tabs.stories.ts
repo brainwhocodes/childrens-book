@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Tabs from './Tabs.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Tabs from '../Tabs.svelte';
 
-const defaults = componentDefaults['Tabs'] ?? {};
-const slotContent = namedSlots['Tabs'] ?? '';
+const componentDefaultsForStory = componentDefaults['Tabs'] ?? {};
+const namedSlot = namedSlots['Tabs'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Tabs,
-    storyProps: args,
-    slotContent
-  }
+  Component: Tabs,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -120,4 +122,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'tabs-box tab-active tabs-top' )
   }
 };
-

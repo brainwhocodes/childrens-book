@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Link from './Link.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Link from '../Link.svelte';
 
-const defaults = componentDefaults['Link'] ?? {};
-const slotContent = namedSlots['Link'] ?? '';
+const componentDefaultsForStory = componentDefaults['Link'] ?? {};
+const namedSlot = namedSlots['Link'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Link,
-    storyProps: args,
-    slotContent
-  }
+  Component: Link,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -138,4 +140,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'link-hover link-neutral' )
   }
 };
-

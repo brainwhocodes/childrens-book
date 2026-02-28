@@ -358,21 +358,23 @@ function buildStory(section, relativeDir, name) {
   const title = `${section === 'Components' ? 'DaisyUI/Components' : 'DaisyUI/Collections'}/${group}/${name}`;
   const storyId = `${section.toLowerCase()}-${name.toLowerCase()}`;
 
-  const content = `import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import ${name} from './${name}.svelte';
+const content = `import type { Meta, StoryObj } from '@storybook/svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import ${name} from '../${name}.svelte';
 
-const defaults = componentDefaults['${name}'] ?? {};
-const slotContent = namedSlots['${name}'] ?? '';
+const componentDefaultsForStory = componentDefaults['${name}'] ?? {};
+const namedSlot = namedSlots['${name}'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: ${name},
-    storyProps: args,
-    slotContent
-  }
+  Component: ${name},
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {

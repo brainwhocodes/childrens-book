@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Button from './Button.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Button from '../Button.svelte';
 
-const defaults = componentDefaults['Button'] ?? {};
-const slotContent = namedSlots['Button'] ?? '';
+const componentDefaultsForStory = componentDefaults['Button'] ?? {};
+const namedSlot = namedSlots['Button'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Button,
-    storyProps: args,
-    slotContent
-  }
+  Component: Button,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -273,4 +275,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'btn-neutral btn-outline btn-active btn-xs btn-wide' )
   }
 };
-

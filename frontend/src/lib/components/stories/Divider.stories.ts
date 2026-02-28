@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Divider from './Divider.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Divider from '../Divider.svelte';
 
-const defaults = componentDefaults['Divider'] ?? {};
-const slotContent = namedSlots['Divider'] ?? '';
+const componentDefaultsForStory = componentDefaults['Divider'] ?? {};
+const namedSlot = namedSlots['Divider'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Divider,
-    storyProps: args,
-    slotContent
-  }
+  Component: Divider,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -165,4 +167,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'divider-neutral divider-vertical divider-start' )
   }
 };
-

@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Modal from './Modal.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Modal from '../Modal.svelte';
 
-const defaults = componentDefaults['Modal'] ?? {};
-const slotContent = namedSlots['Modal'] ?? '';
+const componentDefaultsForStory = componentDefaults['Modal'] ?? {};
+const namedSlot = namedSlots['Modal'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Modal,
-    storyProps: args,
-    slotContent
-  }
+  Component: Modal,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -111,4 +113,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'modal-open modal-top' )
   }
 };
-

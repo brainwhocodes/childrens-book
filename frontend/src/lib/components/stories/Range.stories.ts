@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Range from './Range.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Range from '../Range.svelte';
 
-const defaults = componentDefaults['Range'] ?? {};
-const slotContent = namedSlots['Range'] ?? '';
+const componentDefaultsForStory = componentDefaults['Range'] ?? {};
+const namedSlot = namedSlots['Range'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Range,
-    storyProps: args,
-    slotContent
-  }
+  Component: Range,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -174,4 +176,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'range-neutral range-xs' )
   }
 };
-

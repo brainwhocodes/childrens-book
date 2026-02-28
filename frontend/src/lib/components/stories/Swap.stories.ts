@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Swap from './Swap.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Swap from '../Swap.svelte';
 
-const defaults = componentDefaults['Swap'] ?? {};
-const slotContent = namedSlots['Swap'] ?? '';
+const componentDefaultsForStory = componentDefaults['Swap'] ?? {};
+const namedSlot = namedSlots['Swap'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Swap,
-    storyProps: args,
-    slotContent
-  }
+  Component: Swap,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -84,4 +86,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'swap-active swap-rotate' )
   }
 };
-

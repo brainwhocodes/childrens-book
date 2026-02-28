@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Checkbox from './Checkbox.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Checkbox from '../Checkbox.svelte';
 
-const defaults = componentDefaults['Checkbox'] ?? {};
-const slotContent = namedSlots['Checkbox'] ?? '';
+const componentDefaultsForStory = componentDefaults['Checkbox'] ?? {};
+const namedSlot = namedSlots['Checkbox'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Checkbox,
-    storyProps: args,
-    slotContent
-  }
+  Component: Checkbox,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -174,4 +176,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'checkbox-primary checkbox-xs' )
   }
 };
-

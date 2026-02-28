@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Textarea from './Textarea.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Textarea from '../Textarea.svelte';
 
-const defaults = componentDefaults['Textarea'] ?? {};
-const slotContent = namedSlots['Textarea'] ?? '';
+const componentDefaultsForStory = componentDefaults['Textarea'] ?? {};
+const namedSlot = namedSlots['Textarea'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Textarea,
-    storyProps: args,
-    slotContent
-  }
+  Component: Textarea,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -183,4 +185,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'textarea-ghost textarea-neutral textarea-xs' )
   }
 };
-

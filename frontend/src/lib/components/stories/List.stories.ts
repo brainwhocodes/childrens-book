@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import List from './List.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import List from '../List.svelte';
 
-const defaults = componentDefaults['List'] ?? {};
-const slotContent = namedSlots['List'] ?? '';
+const componentDefaultsForStory = componentDefaults['List'] ?? {};
+const namedSlot = namedSlots['List'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: List,
-    storyProps: args,
-    slotContent
-  }
+  Component: List,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -66,4 +68,3 @@ export const ModifierListColGrow: StoryObj = {
     class: mergeClass( defaults, 'list-col-grow' )
   }
 };
-

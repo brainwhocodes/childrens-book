@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Toggle from './Toggle.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Toggle from '../Toggle.svelte';
 
-const defaults = componentDefaults['Toggle'] ?? {};
-const slotContent = namedSlots['Toggle'] ?? '';
+const componentDefaultsForStory = componentDefaults['Toggle'] ?? {};
+const namedSlot = namedSlots['Toggle'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Toggle,
-    storyProps: args,
-    slotContent
-  }
+  Component: Toggle,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -174,4 +176,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'toggle-primary toggle-xs' )
   }
 };
-

@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Stat from './Stat.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Stat from '../Stat.svelte';
 
-const defaults = componentDefaults['Stat'] ?? {};
-const slotContent = namedSlots['Stat'] ?? '';
+const componentDefaultsForStory = componentDefaults['Stat'] ?? {};
+const namedSlot = namedSlots['Stat'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Stat,
-    storyProps: args,
-    slotContent
-  }
+  Component: Stat,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -66,4 +68,3 @@ export const DirectionStatsVertical: StoryObj = {
     class: mergeClass( defaults, 'stats-vertical' )
   }
 };
-

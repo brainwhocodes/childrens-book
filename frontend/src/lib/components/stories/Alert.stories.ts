@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Alert from './Alert.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Alert from '../Alert.svelte';
 
-const defaults = componentDefaults['Alert'] ?? {};
-const slotContent = namedSlots['Alert'] ?? '';
+const componentDefaultsForStory = componentDefaults['Alert'] ?? {};
+const namedSlot = namedSlots['Alert'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Alert,
-    storyProps: args,
-    slotContent
-  }
+  Component: Alert,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -138,4 +140,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'alert-outline alert-info alert-vertical' )
   }
 };
-

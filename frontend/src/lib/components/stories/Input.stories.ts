@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Input from './Input.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Input from '../Input.svelte';
 
-const defaults = componentDefaults['Input'] ?? {};
-const slotContent = namedSlots['Input'] ?? '';
+const componentDefaultsForStory = componentDefaults['Input'] ?? {};
+const namedSlot = namedSlots['Input'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Input,
-    storyProps: args,
-    slotContent
-  }
+  Component: Input,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -183,4 +185,3 @@ export const CombinedShowcase: StoryObj = {
     class: mergeClass( defaults, 'input-ghost input-neutral input-xs' )
   }
 };
-

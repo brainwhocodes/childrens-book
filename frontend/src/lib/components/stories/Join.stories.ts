@@ -1,18 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import StoryRenderer from '../../stories/StoryRenderer.svelte';
-import { componentDefaults, namedSlots } from '../../stories/fixtures';
-import Join from './Join.svelte';
+import { componentDefaults, createSlotSnippet, namedSlots } from '../../stories/fixtures';
+import Join from '../Join.svelte';
 
-const defaults = componentDefaults['Join'] ?? {};
-const slotContent = namedSlots['Join'] ?? '';
+const componentDefaultsForStory = componentDefaults['Join'] ?? {};
+const namedSlot = namedSlots['Join'];
+const shouldApplySlot = typeof namedSlot === 'string' && namedSlot.trim().length > 0;
+const hasChildrenDefault = Object.prototype.hasOwnProperty.call(componentDefaultsForStory, 'children');
+
+const defaults = {
+  ...componentDefaultsForStory,
+  ...(shouldApplySlot && !hasChildrenDefault ? { children: createSlotSnippet(namedSlot) } : {})
+};
 
 const render = (args: Record<string, unknown>) => ({
-  Component: StoryRenderer,
-  props: {
-    storyComponent: Join,
-    storyProps: args,
-    slotContent
-  }
+  Component: Join,
+  props: args
 });
 
 const mergeClass = (args: Record<string, unknown>, variationClass: string) => {
@@ -66,4 +68,3 @@ export const DirectionJoinHorizontal: StoryObj = {
     class: mergeClass( defaults, 'join-horizontal' )
   }
 };
-
